@@ -21,7 +21,7 @@
 import PackageDescription
 
 let package = Package(
-  name: "CryptoFramework",
+  name: "crypto-framework",
   platforms: [.iOS(.v13), .macOS(.v10_15)],
   products: [
     .library(name: "CryptoFramework", targets: ["CryptoFramework"])
