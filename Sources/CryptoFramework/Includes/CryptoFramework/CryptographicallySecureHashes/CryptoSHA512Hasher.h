@@ -1,6 +1,6 @@
 /*===----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------===*
  *
- *  CryptoSHA512.h
+ *  CryptoSHA512Hasher.h
  *  crypto-framework
  *
  *  Created by Fang Ling on 2026/12/27.
@@ -16,8 +16,8 @@
  *
  *===----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------===*/
 
-#ifndef CRYPTO_SHA_512_H
-#define CRYPTO_SHA_512_H
+#ifndef CRYPTO_SHA_512_HASHER_H
+#define CRYPTO_SHA_512_HASHER_H
 
 #import <CFramework/CFramework.h>
 #import <FoundationFramework/FoundationFramework.h>
@@ -25,7 +25,7 @@
 
 C_ASSUME_NONNULL_BEGIN
 
-@interface CryptoSHA512: ObjectiveCObject
+@interface CryptoSHA512Hasher: ObjectiveCObject
 
 - (instancetype)init;
 

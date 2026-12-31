@@ -1,6 +1,6 @@
 /*===----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------===*
  *
- *  CryptoSHA512.m
+ *  CryptoSHA512Hasher.m
  *  crypto-framework
  *
  *  Created by Fang Ling on 2026/12/27.
@@ -16,19 +16,19 @@
  *
  *===----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------===*/
 
-#import "CryptoFramework/CryptographicallySecureHashes/CryptoSHA512.h"
+#import "CryptoFramework/CryptographicallySecureHashes/CryptoSHA512Hasher.h"
 
 @import CryptoCryptoKitBackedFramework;
 
 C_ASSUME_NONNULL_BEGIN
 
-@interface CryptoSHA512 ()
+@interface CryptoSHA512Hasher ()
 
 @property (nonatomic, strong, nonnull, readwrite, direct) CryptoCryptoKitBackedSHA512Hasher* __hasher;
 
 @end
 
-@implementation CryptoSHA512
+@implementation CryptoSHA512Hasher
 
 - (instancetype)init {
   if (!(self = [super init])) {

@@ -1,6 +1,6 @@
 /*===----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------===*
  *
- *  CryptoSHA512Tests.m
+ *  CryptoSHA512HasherTests.m
  *  crypto-framework
  *
  *  Created by Fang Ling on 2026/12/27.
@@ -24,21 +24,21 @@
 
 C_ASSUME_NONNULL_BEGIN
 
-@interface CryptoSHA512Tests: TestingTestCase
+@interface CryptoSHA512HasherTests: TestingTestCase
 
 @end
 
-@implementation CryptoSHA512Tests
+@implementation CryptoSHA512HasherTests
 
 - (void)testEmptyInput {
-  let hasher = [[CryptoSHA512 alloc] init];
+  let hasher = [[CryptoSHA512Hasher alloc] init];
   let digest = [hasher complete];
 
   XCTAssertEqualObjects([digest base64EncodedStringWithOptions:0], @"z4PhNX7vuL3xVChQ1m2AB9Yg5AULVxXcg/SpIdNs6c5H0NE8XYXysP+DGNKHfuwvY7kxvUdBeoGlODJ6+SfaPg==");
 }
 
 - (void)testStringInput {
-  let hasher = [[CryptoSHA512 alloc] init];
+  let hasher = [[CryptoSHA512Hasher alloc] init];
   [hasher updateWithData:[@"19358" dataUsingEncoding:FoundationUTF8StringEncoding]];
   let digest = [hasher complete];
 

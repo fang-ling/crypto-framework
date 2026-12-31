@@ -19,6 +19,6 @@
 #ifndef CRYPTO_FRAMEWORK_H
 #define CRYPTO_FRAMEWORK_H
 
-#import <CryptoFramework/CryptographicallySecureHashes/CryptoSHA512.h>
+#import <CryptoFramework/CryptographicallySecureHashes/CryptoSHA512Hasher.h>
 
 #endif
