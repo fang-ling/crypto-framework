@@ -1,6 +1,6 @@
 //===----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------===//
 //
-//  CryptoAppleOSBackendSHA512.swift
+//  CryptoCryptoKitBackedSHA512Hasher.swift
 //  crypto-framework
 //
 //  Created by Fang Ling on 2026/12/27.
@@ -21,12 +21,20 @@ import FoundationFramework
 import ObjectiveCFramework
 
 @objc
-public class CryptoAppleOSBackendSHA512: ObjectiveCObject {
+public class CryptoCryptoKitBackedSHA512Hasher: ObjectiveCObject {
+#if compiler(>=6.3)
+  private var __hasher: CryptoKit::SHA512
+#else
   private var __hasher: CryptoKit.SHA512
+#endif
 
   @objc
   public override init() {
+#if compiler(>=6.3)
+    self.__hasher = CryptoKit::SHA512()
+#else
     self.__hasher = CryptoKit.SHA512()
+#endif
 
     super.init()
   }
@@ -38,6 +46,10 @@ public class CryptoAppleOSBackendSHA512: ObjectiveCObject {
 
   @objc
   public func complete() -> FoundationData {
+#if compiler(>=6.3)
+    return self.__hasher.finalize().withUnsafeBytes({ FoundationData(bytes: $0.baseAddress, length: CryptoKit::SHA512.byteCount) })
+#else
     return self.__hasher.finalize().withUnsafeBytes({ FoundationData(bytes: $0.baseAddress, length: CryptoKit.SHA512.byteCount) })
+#endif
   }
 }

@@ -18,13 +18,13 @@
 
 #import "CryptoFramework/CryptographicallySecureHashes/CryptoSHA512.h"
 
-@import CryptoAppleOSBackendFramework;
+@import CryptoCryptoKitBackedFramework;
 
 C_ASSUME_NONNULL_BEGIN
 
 @interface CryptoSHA512 ()
 
-@property (nonatomic, strong, nonnull, readwrite, direct) CryptoAppleOSBackendSHA512* __hasher;
+@property (nonatomic, strong, nonnull, readwrite, direct) CryptoCryptoKitBackedSHA512Hasher* __hasher;
 
 @end
 
@@ -35,7 +35,7 @@ C_ASSUME_NONNULL_BEGIN
     return naught;
   }
 
-  self.__hasher = [[CryptoAppleOSBackendSHA512 alloc] init];
+  self.__hasher = [[CryptoCryptoKitBackedSHA512Hasher alloc] init];
 
   return self;
 }

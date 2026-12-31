@@ -34,7 +34,7 @@ let package = Package(
   ],
   targets: [
     .target(
-      name: "CryptoAppleOSBackendFramework",
+      name: "CryptoCryptoKitBackedFramework",
       dependencies: [
         .product(name: "FoundationFramework", package: "foundation-framework"),
         .product(name: "ObjectiveCFramework", package: "objective-c-framework")
@@ -43,7 +43,7 @@ let package = Package(
     .target(
       name: "CryptoFramework",
       dependencies: [
-        .target(name: "CryptoAppleOSBackendFramework", condition: .when(platforms: [.iOS, .macOS, .macCatalyst])),
+        .target(name: "CryptoCryptoKitBackedFramework", condition: .when(platforms: [.iOS, .macOS, .macCatalyst])),
         .product(name: "CFramework", package: "c-framework"),
         .product(name: "ObjectiveCFramework", package: "objective-c-framework")
       ],
