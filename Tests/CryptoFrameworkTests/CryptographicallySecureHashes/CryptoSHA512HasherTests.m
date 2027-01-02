@@ -7,7 +7,7 @@
  *
  *  This source file is part of the CryptoFramework open source project
  *
- *  Copyright (c) 2026 Fang Ling <fangling@fangl.ing>
+ *  Copyright (c) 2026-2027 Fang Ling <fangling@fangl.ing>
  *  Licensed under Apache License v2.0
  *
  *  See LICENSE for license information
@@ -34,7 +34,7 @@ C_ASSUME_NONNULL_BEGIN
   let hasher = [[CryptoSHA512Hasher alloc] init];
   let digest = [hasher complete];
 
-  XCTAssertEqualObjects([digest base64EncodedStringWithOptions:0], @"z4PhNX7vuL3xVChQ1m2AB9Yg5AULVxXcg/SpIdNs6c5H0NE8XYXysP+DGNKHfuwvY7kxvUdBeoGlODJ6+SfaPg==");
+  TestingAssertEqualObjects([digest base64EncodedStringWithOptions:0], @"z4PhNX7vuL3xVChQ1m2AB9Yg5AULVxXcg/SpIdNs6c5H0NE8XYXysP+DGNKHfuwvY7kxvUdBeoGlODJ6+SfaPg==");
 }
 
 - (void)testStringInput {
@@ -42,7 +42,12 @@ C_ASSUME_NONNULL_BEGIN
   [hasher updateWithData:[@"19358" dataUsingEncoding:FoundationUTF8StringEncoding]];
   let digest = [hasher complete];
 
-  XCTAssertEqualObjects([digest base64EncodedStringWithOptions:0], @"ys7EsQOXrOZxTgpZWjWpMecByDGmgDSq/k1WyQz4ZgGBuccRd/vEmWJkEw2YyWhyk/qB83WbkG+OdpdZFL3yhA==");
+  TestingAssertEqualObjects([digest base64EncodedStringWithOptions:0], @"ys7EsQOXrOZxTgpZWjWpMecByDGmgDSq/k1WyQz4ZgGBuccRd/vEmWJkEw2YyWhyk/qB83WbkG+OdpdZFL3yhA==");
+}
+
+- (void)testOneCall {
+  TestingAssertEqualObjects([[CryptoSHA512Hasher hashWithData:[@"19342" dataUsingEncoding:FoundationUTF8StringEncoding]] base64EncodedStringWithOptions:0],
+                            @"o4Twiih9rZEzzr65w40KMl4cJD6cDEOVFDUSiyKCK1IJRyDhs2J4TwxH5SSNqyiEb/9TpS6pC0uFeT3pt5+ckQ==");
 }
 
 @end
