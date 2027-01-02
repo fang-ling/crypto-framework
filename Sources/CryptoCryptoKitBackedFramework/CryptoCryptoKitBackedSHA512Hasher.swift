@@ -38,7 +38,7 @@ public class CryptoCryptoKitBackedSHA512Hasher: ObjectiveCObject {
   @objc
   public static func hash(data: FoundationData) -> FoundationData {
 #if compiler(>=6.3)
-    return CryptoKit::SHA512().hash(data: data).withUnsafeBytes({ FoundationData(bytes: $0.baseAddress, length: CryptoKit::SHA512.byteCount) })
+    return CryptoKit::SHA512.hash(data: data).withUnsafeBytes({ FoundationData(bytes: $0.baseAddress, length: CryptoKit::SHA512.byteCount) })
 #else
     return CryptoKit.SHA512.hash(data: data).withUnsafeBytes({ FoundationData(bytes: $0.baseAddress, length: CryptoKit.SHA512.byteCount) })
 #endif
