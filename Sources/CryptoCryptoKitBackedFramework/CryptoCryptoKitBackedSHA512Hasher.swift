@@ -7,7 +7,7 @@
 //
 //  This source file is part of the CryptoFramework open source project
 //
-//  Copyright (c) 2026 Fang Ling <fangling@fangl.ing>
+//  Copyright (c) 2026-2027 Fang Ling <fangling@fangl.ing>
 //  Licensed under Apache License v2.0
 //
 //  See LICENSE for license information
@@ -16,9 +16,16 @@
 //
 //===----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------===//
 
-import CryptoKit
 import FoundationFramework
 import ObjectiveCFramework
+
+#if canImport(CryptoKit)
+
+import CryptoKit
+
+#endif
+
+#if canImport(CryptoKit)
 
 @objc
 public class CryptoCryptoKitBackedSHA512Hasher: ObjectiveCObject {
@@ -27,6 +34,15 @@ public class CryptoCryptoKitBackedSHA512Hasher: ObjectiveCObject {
 #else
   private var __hasher: CryptoKit.SHA512
 #endif
+
+  @objc
+  public static func hash(data: FoundationData) -> FoundationData {
+#if compiler(>=6.3)
+    return CryptoKit::SHA512().hash(data: data).withUnsafeBytes({ FoundationData(bytes: $0.baseAddress, length: CryptoKit::SHA512.byteCount) })
+#else
+    return CryptoKit.SHA512.hash(data: data).withUnsafeBytes({ FoundationData(bytes: $0.baseAddress, length: CryptoKit.SHA512.byteCount) })
+#endif
+  }
 
   @objc
   public override init() {
@@ -53,3 +69,5 @@ public class CryptoCryptoKitBackedSHA512Hasher: ObjectiveCObject {
 #endif
   }
 }
+
+#endif
