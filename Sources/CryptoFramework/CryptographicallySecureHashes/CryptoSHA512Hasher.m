@@ -7,7 +7,7 @@
  *
  *  This source file is part of the CryptoFramework open source project
  *
- *  Copyright (c) 2026 Fang Ling <fangling@fangl.ing>
+ *  Copyright (c) 2026-2027 Fang Ling <fangling@fangl.ing>
  *  Licensed under Apache License v2.0
  *
  *  See LICENSE for license information
@@ -29,6 +29,10 @@ C_ASSUME_NONNULL_BEGIN
 @end
 
 @implementation CryptoSHA512Hasher
+
++ (FoundationData*)hashWithData:(FoundationData*)data {
+  return [CryptoCryptoKitBackedSHA512Hasher hashWithData:data];
+}
 
 - (instancetype)init {
   if (!(self = [super init])) {

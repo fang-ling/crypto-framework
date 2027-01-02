@@ -7,7 +7,7 @@
  *
  *  This source file is part of the CryptoFramework open source project
  *
- *  Copyright (c) 2026 Fang Ling <fangling@fangl.ing>
+ *  Copyright (c) 2026-2027 Fang Ling <fangling@fangl.ing>
  *  Licensed under Apache License v2.0
  *
  *  See LICENSE for license information
@@ -35,6 +35,10 @@ C_ASSUME_NONNULL_BEGIN
  *
  * ## Topics
  *
+ * ### Computing a hash in one call
+ *
+ * - ``hashWithData:``
+ *
  * ### Computing a hash iteratively
  *
  * - ``init``
@@ -42,6 +46,18 @@ C_ASSUME_NONNULL_BEGIN
  * - ``complete``
  */
 @interface CryptoSHA512Hasher: ObjectiveCObject
+
+/**
+ * Computes the digest of the bytes in the given data instance and returns the computed digest.
+ *
+ * Use this method if all your data fits into a single data instance. If the data you want to hash is too large, initialize a hasher and use the ``updateWithData:`` and ``complete`` methods to compute
+ * the digest in blocks.
+ *
+ * - Parameter data: The data whose digest the hash function should compute.
+ *
+ * - Returns: The computed digest of the data.
+ */
++ (FoundationData*)hashWithData:(FoundationData*)data;
 
 /**
  * Creates a SHA512 hash function.
